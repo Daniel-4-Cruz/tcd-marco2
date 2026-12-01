@@ -6,7 +6,10 @@ Implementação dos artefatos de **Componentes, Banco e Visualização**. O prot
 
 ## Integrantes da equipe
 
-- Equipe fictícia para fins de entrega: **Núcleo Atitude**.
+- Bernardo Pinho de Paula
+- Daniel Alves Cruz
+- Luiz Felipe Silveira Tomaz
+- Pablo Zafirelli Soares
 
 ## Stack
 
