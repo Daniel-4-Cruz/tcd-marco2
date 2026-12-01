@@ -2,7 +2,7 @@
 
 Implementação dos artefatos de **Componentes, Banco e Visualização**. O protótipo do Marco 1 passa a ler dados reais de um PostgreSQL (Supabase), renderiza no servidor com Server Components e é publicado na Vercel. O escopo continua centrado no estudante e é **somente leitura**: listagem e detalhe de estudantes.
 
-**URL pública:** <https://SEU-PROJETO.vercel.app> _(substituir após o deploy)_
+**URL pública:** <https://SEU-PROJETO.vercel.app>
 
 ## Integrantes da equipe
 
