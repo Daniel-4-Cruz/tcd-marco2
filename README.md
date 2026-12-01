@@ -2,7 +2,7 @@
 
 Implementação dos artefatos de **Componentes, Banco e Visualização**. O protótipo do Marco 1 passa a ler dados reais de um PostgreSQL (Supabase), renderiza no servidor com Server Components e é publicado na Vercel. O escopo continua centrado no estudante e é **somente leitura**: listagem e detalhe de estudantes.
 
-**URL pública:** <https://SEU-PROJETO.vercel.app>
+**URL pública:** <https://marco-2.vercel.app>
 
 ## Integrantes da equipe
 
@@ -38,7 +38,7 @@ Scripts úteis: `npm run build` (build de produção), `npm run typecheck` e `np
 ## Deploy
 
 1. **Banco remoto:** crie um projeto no Supabase e execute `npx supabase link --project-ref <ref>` e `npx supabase db push` (aplica as migrações). O seed **não** é aplicado pelo `db push`: copie o conteúdo de `supabase/seeds/seed.sql` e execute no SQL Editor do projeto remoto.
-2. **Vercel:** importe o repositório do GitHub (o Next.js é detectado automaticamente).
+2. **Vercel:** importe o repositório do GitHub com o nome de projeto **`marco-2`**, que define a URL `marco-2.vercel.app` (o Next.js é detectado automaticamente).
 3. Em **Settings → Environment Variables**, cadastre para Production, Preview e Development:
    - `NEXT_PUBLIC_SUPABASE_URL` — URL do projeto remoto (Supabase → Settings → API).
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — chave publishable do projeto remoto.
