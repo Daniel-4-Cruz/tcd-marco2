@@ -1,8 +1,10 @@
 # Marco 2 — Sistema de Avaliação Atitudinal
 
-Implementação dos artefatos de **Componentes, Banco e Visualização**. O protótipo do Marco 1 passa a ler dados reais de um PostgreSQL (Supabase), renderiza no servidor com Server Components e é publicado na Vercel. O escopo continua centrado no estudante e é **somente leitura**: listagem e detalhe de estudantes.
+Implementação dos artefatos de **Componentes, Banco e Visualização**. O protótipo do Marco 1 passa a ler dados reais de um PostgreSQL (Supabase), renderiza no servidor com Server Components e é publicado na Netlify. O escopo continua centrado no estudante e é **somente leitura**: listagem e detalhe de estudantes.
 
-**URL pública:** <tcd-marco2.netlify.app/>
+**URL pública:** <https://tcd-marco2.netlify.app>
+
+![Listagem de estudantes em produção](docs/screenshot-listagem.png)
 
 ## Integrantes da equipe
 
@@ -13,13 +15,13 @@ Implementação dos artefatos de **Componentes, Banco e Visualização**. O prot
 
 ## Stack
 
-Node 24 · Next.js 16 (App Router) · React 19 · TypeScript 7 · Tailwind CSS 4 · Supabase (PostgreSQL, `@supabase/ssr`) · CVA.
+Node 24 · Next.js 16 (App Router) · React 19 · TypeScript 7 · Tailwind CSS 4 · Supabase (PostgreSQL, `@supabase/ssr`) · CVA · Netlify (hospedagem).
 
 ## Pré-requisitos
 
 - Node.js 24 e npm.
 - Docker em execução (para o Supabase local).
-- Contas no [Supabase](https://supabase.com) e na [Vercel](https://vercel.com) (somente para o deploy).
+- Contas no [Supabase](https://supabase.com) e na [Netlify](https://www.netlify.com) (somente para o deploy).
 
 ## Executar localmente
 
@@ -38,11 +40,11 @@ Scripts úteis: `npm run build` (build de produção), `npm run typecheck` e `np
 ## Deploy
 
 1. **Banco remoto:** crie um projeto no Supabase e execute `npx supabase link --project-ref <ref>` e `npx supabase db push` (aplica as migrações). O seed **não** é aplicado pelo `db push`: copie o conteúdo de `supabase/seeds/seed.sql` e execute no SQL Editor do projeto remoto.
-2. **Vercel:** importe o repositório do GitHub com o nome de projeto **`marco-2`**, que define a URL `marco-2.vercel.app` (o Next.js é detectado automaticamente).
-3. Em **Settings → Environment Variables**, cadastre para Production, Preview e Development:
+2. **Netlify:** em **Add new project → Import an existing project**, escolha o repositório do GitHub. O Next.js é detectado automaticamente (build `npm run build`); as rotas dinâmicas rodam como funções do servidor.
+3. Em **Project configuration → Environment variables**, cadastre para todos os contextos (Production, Deploy Previews e Local development):
    - `NEXT_PUBLIC_SUPABASE_URL` — URL do projeto remoto (Supabase → Settings → API).
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — chave publishable do projeto remoto.
-4. Faça o deploy e teste a listagem e o detalhe na URL pública. Cada push na `main` gera um novo deploy; cada pull request gera um preview.
+4. Faça o deploy e teste a listagem, o detalhe e o botão de voltar na URL pública. Com o repositório conectado, cada push na `main` gera um novo deploy e cada pull request gera um deploy preview.
 
 ## Estrutura de arquivos
 
@@ -66,9 +68,10 @@ Scripts úteis: `npm run build` (build de produção), `npm run typecheck` e `np
 - `src/lib/utils/cn.ts`: composição de classes sem conflito (`clsx` + `tailwind-merge`).
 - `src/types/domain.ts`: tipos de domínio (fonte da verdade da aplicação).
 - `src/types/database.types.ts`: tipos do schema no formato gerado pelo `supabase gen types`.
-- `supabase/config.jsonc`: configuração do projeto local (seed lido de `supabase/seeds/`).
+- `supabase/config.jsonc`: configuração do projeto local, gerada pelo `supabase init` da CLI 3.x (formato que substitui o `config.toml` das versões anteriores); o seed é lido de `supabase/seeds/`.
 - `supabase/migrations/20261201172821_initial_schema.sql`: migração inicial com `pgcrypto`.
 - `supabase/seeds/seed.sql`: 3 turmas e 15 estudantes fictícios (os 3 status representados).
+- `docs/screenshot-listagem.png`: captura da listagem em produção.
 - `public/uml.png` e `public/der.png`: diagramas do Marco 1 (fontes em `uml.mmd` e `der.mmd`).
 
 ## Decisões de modelagem
